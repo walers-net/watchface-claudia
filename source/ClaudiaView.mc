@@ -90,7 +90,7 @@ class ClaudiaView extends WatchUi.WatchFace {
     function initialize() {
         WatchFace.initialize();
 
- 		// -- is 1hz mode supported ?
+		// -- is 1hz mode supported ?
 		if ( Toybox.WatchUi.WatchFace has :onPartialUpdate ) {
 			is_1hz = true;
 		}
@@ -100,7 +100,7 @@ class ClaudiaView extends WatchUi.WatchFace {
 
     // Load your resources here
     function onLayout(dc as Dc) as Void {
-    	// setLayout(Rez.Layouts.WatchFace(dc));
+		// setLayout(Rez.Layouts.WatchFace(dc));
 
 		// -- Prepare device settings collections -----------------------------
 		var device_settings		= System.getDeviceSettings();
@@ -426,7 +426,7 @@ class ClaudiaView extends WatchUi.WatchFace {
 
 
 		// -- Notifications ---------------------------------------------------
-		if ( device_settings.notificationCount == 0 ) { 
+		if ( device_settings.notificationCount == 0 ) {
 			notif_icon = "M";
 		} else {
 			notif_icon = "m";
