@@ -1,6 +1,32 @@
+# macOS Finder metadata and resource forks
 .DS_Store
+.localized
+__MACOSX/
+.AppleDouble
+.LSOverride
+._*
+
+# macOS volumes and network shares
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.AppleDB
+.AppleDesktop
+Network Trash Folder/
+Temporary Items/
+.apdisk
+
+# Garmin Connect IQ build output
 /bin/
-*.iq
 *.prg
 *.prg.debug.xml
+*.iq
+/Claudia-settings.json
+
+# Garmin Connect IQ developer signing keys
 *.der
+developer_key
+developer_key.pem
