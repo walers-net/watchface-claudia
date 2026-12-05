@@ -1,0 +1,110 @@
+<settings>
+	<!-- background stuff -->
+	<setting propertyKey="@Properties.background_color"
+		title="@Strings.background_color">
+		<settingConfig type="list">
+			<listEntry value="0">@Strings.color_name_white</listEntry>
+			<listEntry value="1">@Strings.color_name_lt_gray</listEntry>
+			<listEntry value="2">@Strings.color_name_dk_gray</listEntry>
+			<listEntry value="3">@Strings.color_name_black</listEntry>
+			<listEntry value="4">@Strings.color_name_dk_red</listEntry>
+			<listEntry value="5">@Strings.color_name_red</listEntry>
+			<listEntry value="6">@Strings.color_name_orange</listEntry>
+			<listEntry value="7">@Strings.color_name_yellow</listEntry>
+			<listEntry value="8">@Strings.color_name_green</listEntry>
+			<listEntry value="9">@Strings.color_name_dk_green</listEntry>
+			<listEntry value="10">@Strings.color_name_blue</listEntry>
+			<listEntry value="11">@Strings.color_name_dk_blue</listEntry>
+			<listEntry value="12">@Strings.color_name_purple</listEntry>
+			<listEntry value="13">@Strings.color_name_pink</listEntry>
+		</settingConfig>
+	</setting>
+
+
+
+	<!-- clock color style -->
+	<setting propertyKey="@Properties.hour_color"
+		title="@Strings.hour_color">
+		<settingConfig type="list">
+			<listEntry value="0">@Strings.color_name_white</listEntry>
+			<listEntry value="1">@Strings.color_name_lt_gray</listEntry>
+			<listEntry value="2">@Strings.color_name_dk_gray</listEntry>
+			<listEntry value="3">@Strings.color_name_black</listEntry>
+			<listEntry value="4">@Strings.color_name_dk_red</listEntry>
+			<listEntry value="5">@Strings.color_name_red</listEntry>
+			<listEntry value="6">@Strings.color_name_orange</listEntry>
+			<listEntry value="7">@Strings.color_name_yellow</listEntry>
+			<listEntry value="8">@Strings.color_name_green</listEntry>
+			<listEntry value="9">@Strings.color_name_dk_green</listEntry>
+			<listEntry value="10">@Strings.color_name_blue</listEntry>
+			<listEntry value="11">@Strings.color_name_dk_blue</listEntry>
+			<listEntry value="12">@Strings.color_name_purple</listEntry>
+			<listEntry value="13">@Strings.color_name_pink</listEntry>
+		</settingConfig>
+	</setting>
+
+	<setting propertyKey="@Properties.minutes_color"
+		title="@Strings.minutes_color">
+		<settingConfig type="list">
+			<listEntry value="0">@Strings.color_name_white</listEntry>
+			<listEntry value="1">@Strings.color_name_lt_gray</listEntry>
+			<listEntry value="2">@Strings.color_name_dk_gray</listEntry>
+			<listEntry value="3">@Strings.color_name_black</listEntry>
+			<listEntry value="4">@Strings.color_name_dk_red</listEntry>
+			<listEntry value="5">@Strings.color_name_red</listEntry>
+			<listEntry value="6">@Strings.color_name_orange</listEntry>
+			<listEntry value="7">@Strings.color_name_yellow</listEntry>
+			<listEntry value="8">@Strings.color_name_green</listEntry>
+			<listEntry value="9">@Strings.color_name_dk_green</listEntry>
+			<listEntry value="10">@Strings.color_name_blue</listEntry>
+			<listEntry value="11">@Strings.color_name_dk_blue</listEntry>
+			<listEntry value="12">@Strings.color_name_purple</listEntry>
+			<listEntry value="13">@Strings.color_name_pink</listEntry>
+		</settingConfig>
+	</setting>
+
+
+	<setting propertyKey="@Properties.date_color"
+		title="@Strings.date_color">
+		<settingConfig type="list">
+			<listEntry value="0">@Strings.color_name_white</listEntry>
+			<listEntry value="1">@Strings.color_name_lt_gray</listEntry>
+			<listEntry value="2">@Strings.color_name_dk_gray</listEntry>
+			<listEntry value="3">@Strings.color_name_black</listEntry>
+			<listEntry value="4">@Strings.color_name_dk_red</listEntry>
+			<listEntry value="5">@Strings.color_name_red</listEntry>
+			<listEntry value="6">@Strings.color_name_orange</listEntry>
+			<listEntry value="7">@Strings.color_name_yellow</listEntry>
+			<listEntry value="8">@Strings.color_name_green</listEntry>
+			<listEntry value="9">@Strings.color_name_dk_green</listEntry>
+			<listEntry value="10">@Strings.color_name_blue</listEntry>
+			<listEntry value="11">@Strings.color_name_dk_blue</listEntry>
+			<listEntry value="12">@Strings.color_name_purple</listEntry>
+			<listEntry value="13">@Strings.color_name_pink</listEntry>
+		</settingConfig>
+	</setting>
+
+
+	<!-- datafields color style -->
+	<setting propertyKey="@Properties.datafields_color"
+		title="@Strings.datafields_color">
+		<settingConfig type="list">
+			<listEntry value="0">@Strings.color_name_white</listEntry>
+			<listEntry value="1">@Strings.color_name_lt_gray</listEntry>
+			<listEntry value="2">@Strings.color_name_dk_gray</listEntry>
+			<listEntry value="3">@Strings.color_name_black</listEntry>
+			<listEntry value="4">@Strings.color_name_dk_red</listEntry>
+			<listEntry value="5">@Strings.color_name_red</listEntry>
+			<listEntry value="6">@Strings.color_name_orange</listEntry>
+			<listEntry value="7">@Strings.color_name_yellow</listEntry>
+			<listEntry value="8">@Strings.color_name_green</listEntry>
+			<listEntry value="9">@Strings.color_name_dk_green</listEntry>
+			<listEntry value="10">@Strings.color_name_blue</listEntry>
+			<listEntry value="11">@Strings.color_name_dk_blue</listEntry>
+			<listEntry value="12">@Strings.color_name_purple</listEntry>
+			<listEntry value="13">@Strings.color_name_pink</listEntry>
+		</settingConfig>
+	</setting>
+
+
+</settings>

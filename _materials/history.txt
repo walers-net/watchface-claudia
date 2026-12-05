@@ -1,0 +1,107 @@
+A simple text watch made with love
+Venu Sq & Venu Sq2 series
+
+_^.^_ Any donation appreciated to https://paypal.me/pakalorg/
+_0.0_ Be sure that you have to latest firmware on your device!
+
+== Features ==
+- Customisable colors
+- Time as text (12 hours only)
+- Date
+- Steps (Check marked when goal is reached), Distance
+- HRM (Animated icon), Calories
+- Messages count (Dynamic icon), Battery level
+
+
+== TODO
++ Code clean up and optimisation
++ Bigger fonts & icons on datafields
++ Datafields Fonts & icon for Sq2
++ Bugs squashing
++ Body battery
++ Stress level
++ Icons monochrome and color mode
++ Icons border + border color
+
+
+What’s New
+
+== 0.4.6529
+- Rebuild with latest SDK
+- Layout tweaking
+
+
+== 0.4.6489
+- Added basic support for Venu Sq2 Series
+- Code refactoring for future updates
+- Reduced CPU usage & battery drainage
+- Bug fixes
+(30.8kB > 19.5kB) (Count 3997)
+
+
+== 0.3.6257 (Count 3966)
+- Added icons (finally)
+- Dynamic/animated HRM icon
+- Dynamic messages icon
+- Display a green check mark when steps goal is reached
+(31.3kB)
+
+
+== 0.2.5978 (Count 3963)
+- Day font size increase
+- Layout tweaking
+- Removed obsolete codes and variables
+- Tweaked default theme colors
+- Reduced memory usage (30.2kB to 29.4kB)
+
+== 0.2.5945
+- Rebuild with latest SDK
+- Reworked settings code
+- Reworked Time to text code
+- Bigger fonts for the Date
+- Fonts optimisation for real hardware
+- Reduced memory usage (42.7kB to 30.2kB)
+
+
+== 0.1.5709
+- Reworked date display on real hardware
+- Reworked fonts clarity for real hardware
+- Reduced size and memory usage by 10%
+(42.7k)
+
+== 0.1.4489
+- Fonts optimisation
+- Fixed & reworked date display (again)
+- Reduced size and memory usage by 20%
+(57.0k > 45.9k > 44.7k > 43.7k)
+
+== 0.1.3487
+- Layout engine rework for future updates
+- Another layout rework
+- Code optimisation & clean up
+(53.2k)
+
+== 0.1.2387
+- Added messages count
+- Added battery level
+- Re ordered fields
+- Squashed bugs
+- Code clean up
+(52.9k)
+
+== 0.1.1239
+- New fonts
+- Layout tweaks
+- Corrected some typo
+- Updated permissions
+- Added settings to change colors
+(52.7k)
+
+
+== 0.0.897
+- Prototype
+- No settings
+- English only
+- No Icons
+- No color
+(45k)

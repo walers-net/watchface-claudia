@@ -1,0 +1,8 @@
+<fonts>
+	<font id="fnt_hours" filename="fnt_hours.fnt" antialias="true" />
+	<font id="fnt_minutes" filename="fnt_minutes.fnt" antialias="true" />
+	<font id="fnt_date" filename="fnt_date.fnt" antialias="true" />
+	<font id="fnt_date_bold" filename="fnt_date_bold.fnt" antialias="true" />
+	<font id="fnt_datafields" filename="fnt_datafields.fnt" antialias="true" />
+	<font id="fnt_icons" filename="fnt_icons.fnt" antialias="true" />
+</fonts>

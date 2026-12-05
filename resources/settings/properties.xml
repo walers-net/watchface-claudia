@@ -1,0 +1,12 @@
+<properties>
+	<!-- default background color -->
+	<property id="background_color" type="number">3</property>
+
+	<!-- default clock settings -->
+	<property id="hour_color" type="number">0</property>
+	<property id="minutes_color" type="number">1</property>
+	<property id="date_color" type="number">7</property>
+
+	<!--  default datafields color -->
+	<property id="datafields_color" type="number">0</property>
+</properties>
