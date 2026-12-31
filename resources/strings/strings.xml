@@ -1,37 +1,7 @@
 <strings>
-
-    <string id="AppName">Cláudia</string>
+	<string id="AppName">Cláudia</string>
 
 	<string id="about_title">About</string>
 	<string id="about_author_label">Developer</string>
 	<string id="about_free">Cláudia is free and always will be.</string>
-
-	<!-- color names -->
-	<string id="color_name_white">White</string>
-	<string id="color_name_lt_gray">Light gray</string>
-	<string id="color_name_dk_gray">Dark gray</string>
-	<string id="color_name_black">Black</string>
-	<string id="color_name_dk_red">Dark red</string>
-	<string id="color_name_red">Red</string>
-	<string id="color_name_orange">Orange</string>
-	<string id="color_name_yellow">Yellow</string>
-	<string id="color_name_green">Green</string>
-	<string id="color_name_dk_green">Dark green</string>
-	<string id="color_name_blue">Blue</string>
-	<string id="color_name_dk_blue">Dark blue</string>
-	<string id="color_name_purple">Purple</string>
-	<string id="color_name_pink">Pink</string>
-
-
-	<!-- Labels -->
-	<string id="background_color">Background color:</string>
-
-
-	<!-- Clock visual -->
-	<string id="hour_color">Hour color:</string>
-	<string id="minutes_color">Minutes color:</string>
-	<string id="date_color">Date color:</string>
-
-	<!-- Datafields visual -->
-	<string id="datafields_color">Datafields color:</string>
 </strings>

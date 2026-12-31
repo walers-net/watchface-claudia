@@ -1,3 +1,3 @@
 // Provides the watch face version and records the input digest for tools/version.py.
-// Inputs 51439df8f24f60bec7bfa683c8ae9497d4a6d3d50591378486679575e90a902f
-const APP_VERSION = "v26.1231 (6496)";
+// Inputs 53b8dfab495de6cfafb1a6352df3232dace166290e729988edab2e68645734c7
+const APP_VERSION = "v26.1231 (6538)";

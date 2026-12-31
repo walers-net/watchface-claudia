@@ -1,7 +1,12 @@
-*** Cláudia is free and always will be. Donations are welcome and always appreciated. (https://paypal.me/pakalorg/)
+Cláudia is free and always will be. Optional donations are welcome at https://paypal.me/pakalorg/
 
-Cláudia v26.1231 (6490) — 31 December 2026
+#### Cláudia v26.1231 (6538)
 
 After nearly four years away, I’m working on Cláudia again. Thank you to everyone who kept it on their wrist!
 
-For this first update back, I’ve tidied up the code and added tests for how Cláudia spells out the time, displays distances and fits both Venu Sq screen sizes. The familiar layout and your colour settings stay the same.
+• Cláudia now follows your watch’s time format and distance units.
+• Stress and Body Battery appear on the bottom row. The watch battery moves to the top right.
+• The heart pulses only for live readings while the watch is awake.
+• Both Venu Sq 2 models get larger activity values and icons.
+
+If you’re upgrading, the notification count has been removed. Colours are fixed for now, so saved colour choices no longer apply. No reset is needed.

@@ -1,3 +1,8 @@
 <drawables>
-    <bitmap id="LauncherIcon" filename="launcher_icon.png" />
+	<bitmap id="LauncherIcon" filename="launcher_icon.png" scaleX="36" scaleY="36" />
+	<bitmap id="StressIcon" filename="stress.png" />
+	<bitmap id="BodyBatteryIcon" filename="body-battery.png" />
+	<bitmap id="StepsIcon" filename="steps.png" />
+	<bitmap id="DistanceIcon" filename="distance.png" />
+	<bitmap id="CaloriesIcon" filename="calories.png" />
 </drawables>

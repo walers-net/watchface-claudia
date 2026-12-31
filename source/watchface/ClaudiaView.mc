@@ -1,14 +1,14 @@
 import Toybox.Graphics;
-import Toybox.Lang;
 import Toybox.System;
+import Toybox.Time;
+import Toybox.Time.Gregorian;
 import Toybox.WatchUi;
 
 class ClaudiaView extends WatchUi.WatchFace {
-
 	var layout;
 	var clock = new ClaudiaClock();
+	var wellness = new ClaudiaWellness();
 	var fields = new ClaudiaFields();
-	var distanceUnits = 0;
 
 	var displayEnabled = true;
 	var displayCleared = false;
@@ -19,16 +19,12 @@ class ClaudiaView extends WatchUi.WatchFace {
 	function initialize() {
 		WatchFace.initialize();
 
-		if (Toybox.WatchUi.WatchFace has :onPartialUpdate) {
-			supportsPartialUpdate = true;
-		}
+		supportsPartialUpdate = (Toybox.WatchUi.WatchFace has :onPartialUpdate);
 	}
 
 	function onLayout(dc as Dc) as Void {
-		var deviceSettings = System.getDeviceSettings();
-		distanceUnits = deviceSettings.distanceUnits;
 		layout = new ClaudiaLayout(
-			deviceSettings.screenWidth, deviceSettings.screenHeight,
+			dc.getWidth(), dc.getHeight(),
 			dc.getFontHeight(clock.dateFont), dc.getFontHeight(clock.boldDateFont)
 		);
 
@@ -38,11 +34,13 @@ class ClaudiaView extends WatchUi.WatchFace {
 	}
 
 	function onShow() as Void {
+		wellness.invalidate();
 		displayEnabled = true;
 		lowPower = false;
 	}
 
 	function onUpdate(dc as Dc) as Void {
+		// Blank a burn-in protected display once per sleep cycle.
 		if (!displayEnabled) {
 			if (!displayCleared) {
 				dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_BLACK);
@@ -54,40 +52,41 @@ class ClaudiaView extends WatchUi.WatchFace {
 			return;
 		}
 
-		dc.setColor(ClaudiaSettings.backgroundColor, ClaudiaSettings.backgroundColor);
+		dc.setColor(ClaudiaSettings.BACKGROUND, ClaudiaSettings.BACKGROUND);
 		dc.clear();
 
-		var clockTime = System.getClockTime();
+		// Keep the clock, calendar and sensor age on the same instant.
+		var now = Time.now();
+		var clockTime = Gregorian.info(now, Time.FORMAT_SHORT);
 		var deviceSettings = System.getDeviceSettings();
 
-		clock.draw(dc, layout, clockTime);
+		clock.draw(dc, layout, clockTime, deviceSettings.is24Hour);
+
+		wellness.refresh(now.value());
+		fields.drawWellness(dc, layout, wellness);
 
 		var activityInfo = ClaudiaActivity.readInfo();
-		var heartRate = ClaudiaActivity.readHeartRate();
-		fields.draw(dc, layout, activityInfo, heartRate, distanceUnits, lowPower, deviceSettings.notificationCount, clockTime.sec);
+		var liveRate = ClaudiaActivity.liveHeartRate();
+		var heartRate = liveRate != null ? liveRate : ClaudiaActivity.historicalHeartRate();
+		var heartIcon = ClaudiaFormatting.heartIcon(liveRate != null, lowPower, clockTime.sec);
+		fields.draw(dc, layout, activityInfo, heartRate, deviceSettings.distanceUnits, heartIcon);
 	}
 
 	function onExitSleep() as Void {
-		displayEnabled = true;
-		displayCleared = false;
-		lowPower = false;
-
-		if (!supportsPartialUpdate) {
-			WatchUi.requestUpdate();
-		}
+		wellness.invalidate();
+		setSleepState(false, true);
 	}
 
 	function onEnterSleep() as Void {
-		var deviceSettings = System.getDeviceSettings();
+		var settings = System.getDeviceSettings();
+		var blankScreen = (settings has :requiresBurnInProtection) && settings.requiresBurnInProtection;
+		setSleepState(true, !blankScreen);
+	}
 
-		if (deviceSettings has :requiresBurnInProtection && deviceSettings.requiresBurnInProtection) {
-			displayEnabled = false;
-		} else {
-			displayEnabled = true;
-		}
-
+	private function setSleepState(sleeping, enabled) as Void {
+		displayEnabled = enabled;
 		displayCleared = false;
-		lowPower = true;
+		lowPower = sleeping;
 
 		if (!supportsPartialUpdate) {
 			WatchUi.requestUpdate();

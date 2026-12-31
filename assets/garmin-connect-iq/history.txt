@@ -1,8 +1,13 @@
 What’s New
 
-== v26.1231 (6490) — 31 December 2026
-- Resumed development of Cláudia after nearly four years away.
-- Reorganised the code and added tests for time in words, distance units and both Venu Sq screen sizes.
+== v26.1231 (6538) — 31 December 2026 — Unreleased checkpoint
+- Resumed development after nearly four years away.
+- Followed the watch’s 12- or 24-hour format and distance units.
+- Added stress and Body Battery with a dash for missing or stale readings.
+- Enlarged activity values and icons on both Venu Sq 2 models.
+- Moved the battery to the top right and limited heart animation to live readings while awake.
+- Removed the notification count and replaced editable colours with a fixed palette.
+- Added a read-only About section, loaded hour fonts on demand and reduced repeated calculations.
 
 
 == 0.4.6529

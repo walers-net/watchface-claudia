@@ -6,22 +6,28 @@ module ClaudiaActivity {
 		return ActivityMonitor.getInfo();
 	}
 
-	function readHeartRate() {
-		var heartRate = null;
-
-		var activity = Activity.getActivityInfo();
-		if (activity has :currentHeartRate) {
-			heartRate = activity.currentHeartRate;
+	function validHeartRate(value) {
+		if (value != null && value > 0 && value != ActivityMonitor.INVALID_HR_SAMPLE) {
+			return value;
 		}
+		return null;
+	}
 
-		if ((heartRate == null or heartRate == 0) and ActivityMonitor has :getHeartRateHistory) {
+	function liveHeartRate() {
+		var activity = Activity.getActivityInfo();
+		if (activity != null && (activity has :currentHeartRate)) {
+			return validHeartRate(activity.currentHeartRate);
+		}
+		return null;
+	}
+
+	function historicalHeartRate() {
+		if (ActivityMonitor has :getHeartRateHistory) {
 			var sample = ActivityMonitor.getHeartRateHistory(1, true).next();
-
-			if (sample != null and sample.heartRate != ActivityMonitor.INVALID_HR_SAMPLE) {
-				heartRate = sample.heartRate;
+			if (sample != null) {
+				return validHeartRate(sample.heartRate);
 			}
 		}
-
-		return heartRate;
+		return null;
 	}
 }

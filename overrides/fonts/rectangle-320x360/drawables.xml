@@ -1,0 +1,7 @@
+<drawables>
+	<bitmap id="StressIcon" filename="stress.png" />
+	<bitmap id="BodyBatteryIcon" filename="body-battery.png" />
+	<bitmap id="StepsIcon" filename="steps.png" />
+	<bitmap id="DistanceIcon" filename="distance.png" />
+	<bitmap id="CaloriesIcon" filename="calories.png" />
+</drawables>

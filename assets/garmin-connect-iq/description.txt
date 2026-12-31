@@ -1,11 +1,14 @@
-Eight o’clock. Eight fifteen. Eight thirty. Cláudia spells out the time in English on a 12-hour clock, with the hours and minutes in colours you choose.
+Eight oh five. Twenty-three fifty-nine. Cláudia spells out the time in English and follows your watch’s 12- or 24-hour setting. At midnight and noon, a single word fills the hour line.
 
-See the date, steps, distance, heart rate, calories, notification count and battery level at a glance. A tick appears when you reach your daily step goal, and the little heart beats while the display is awake.
+The weekday sits above the day and month. Your watch battery percentage appears at the top right. Below the date, three rows show your daily activity and wellness.
 
-In Garmin Connect, you can also choose colours for the background, date, data fields and icons.
+• Steps and distance. A green tick marks your daily step goal. Distance follows your watch’s metric or imperial setting.
+• Heart rate and calories. While the watch is awake, a pulsing heart means the reading is live. A still heart indicates a historical reading. If neither is available, the heart and its value disappear.
+• Stress and Body Battery. Each shows the latest valid score from the past 15 minutes. A dash means no recent score is available. Zero is a measured value.
 
-Cláudia is made for the Garmin Venu Sq and Venu Sq 2, including both Music editions.
+Cláudia uses fixed colours. Open About in Garmin Connect to see the version and developer.
+
+Compatible with Venu Sq, Venu Sq Music, Venu Sq 2 and Venu Sq 2 Music.
 
 Cláudia is free and always will be. Donations are optional and always appreciated.
-
 https://paypal.me/pakalorg/

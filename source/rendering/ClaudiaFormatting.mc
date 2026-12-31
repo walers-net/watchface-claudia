@@ -1,6 +1,14 @@
+import Toybox.System;
+
 module ClaudiaFormatting {
+	const CM_PER_METER = 100;
+	const CM_PER_KILOMETER = 100000;
+	const CM_PER_FOOT = 30.48;
+	const CM_PER_MILE = 160934.4;
+
+	const MIDNIGHT = "midnight";
+
 	const TIME_TEXT = {
-		0 => "o'clock",
 		1 => "one",
 		2 => "two",
 		3 => "three",
@@ -30,43 +38,92 @@ module ClaudiaFormatting {
 		return day.format("%d") + " " + MONTH_NAME[month - 1];
 	}
 
-	function hourText(hour) {
-		if (hour == 0) {
-			hour = 12;
-		} else if (hour > 12) {
-			hour -= 12;
+	function specialHourText(hour, minute) {
+		if (minute == 0) {
+			if (hour == 0) {
+				return MIDNIGHT;
+			}
+			if (hour == 12) {
+				return "noon";
+			}
 		}
-		return TIME_TEXT[hour];
+		return null;
 	}
 
-	function minuteText(minute) {
-		if (minute == 0 || (minute >= 10 && minute < 20)) {
-			return TIME_TEXT[minute];
+	function displayHour(hour, is24Hour) {
+		// Shift before wrapping so both midnight and noon map to twelve.
+		return is24Hour ? hour : (hour + 11) % 12 + 1;
+	}
+
+	function hourText(hour, is24Hour) {
+		return shownHourText(displayHour(hour, is24Hour));
+	}
+
+	function shownHourText(shownHour) {
+		if (shownHour == 0) {
+			return MIDNIGHT;
+		}
+		return numberText(shownHour);
+	}
+
+	function minuteText(minute, shownHour) {
+		if (minute == 0) {
+			return shownHour > 12 ? null : "o'clock";
 		}
 		if (minute < 10) {
 			return "oh " + TIME_TEXT[minute];
 		}
+		return numberText(minute);
+	}
 
-		var remainder = minute % 10;
-		var tens = minute - remainder;
+	function numberText(value) {
+		if (value < 20) {
+			return TIME_TEXT[value];
+		}
+		var remainder = value % 10;
+		var tens = value - remainder;
 		if (remainder > 0) {
 			return TIME_TEXT_TENS[tens] + "-" + TIME_TEXT[remainder];
 		}
 		return TIME_TEXT_TENS[tens];
 	}
 
-	function distanceText(distance, distanceUnits) {
-		var centimeters = distance.toNumber().toFloat();
-		if (distanceUnits == 0) {
-			if (centimeters < 100000) {
-				return (centimeters / 100).format("%d") + "m";
-			}
-			return (centimeters.toNumber().toFloat() / 100000).format("%.1f") + "km";
+	// The static heart and the two pulse frames are glyphs in fnt_icons.
+	function heartIcon(isLive, lowPower, second) {
+		if (!isLive || lowPower) {
+			return "H";
+		}
+		return second % 2 == 0 ? "h" : "i";
+	}
+
+	// Keep one pixel visible until empty and reserve the full bar for 100%.
+	function batteryFillWidth(level, capacity) {
+		if (level <= 0) {
+			return 0;
+		}
+		if (level >= 100) {
+			return capacity;
+		}
+		return 1 + (level.toNumber() * (capacity - 1) / 100);
+	}
+
+	// Garmin reports daily distance in centimeters regardless of the display unit.
+	function distanceText(centimeters, distanceUnits) {
+		if (centimeters == null || centimeters < 0) {
+			return null;
 		}
 
-		if (centimeters < 160934.4) {
-			return (centimeters / 30.48).format("%d") + "ft";
+		if (distanceUnits == System.UNIT_STATUTE) {
+			if (centimeters < CM_PER_MILE) {
+				return (centimeters / CM_PER_FOOT).toNumber().format("%d") + "ft";
+			}
+			return (centimeters / CM_PER_MILE).format("%.1f") + "mi";
 		}
-		return (centimeters.toNumber().toFloat() / 160934.4).format("%.1f") + "mi";
+
+		// Use metric units if the device supplies an unknown setting.
+		if (centimeters < CM_PER_KILOMETER) {
+			return (centimeters / CM_PER_METER).toNumber().format("%d") + "m";
+		}
+		return (centimeters.toFloat() / CM_PER_KILOMETER).format("%.1f") + "km";
 	}
 }
