@@ -24,6 +24,12 @@ module ClaudiaFormatting {
 
 	const TIME_TEXT_TENS = { 20 => "twenty", 30 => "thirty", 40 => "forty", 50 => "fifty" };
 
+	const MONTH_NAME = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
+
+	function dateText(day, month) {
+		return day.format("%d") + " " + MONTH_NAME[month - 1];
+	}
+
 	function hourText(hour) {
 		if (hour == 0) {
 			hour = 12;
@@ -38,13 +44,13 @@ module ClaudiaFormatting {
 			return TIME_TEXT[minute];
 		}
 		if (minute < 10) {
-			return "o'" + TIME_TEXT[minute];
+			return "oh " + TIME_TEXT[minute];
 		}
 
 		var remainder = minute % 10;
 		var tens = minute - remainder;
 		if (remainder > 0) {
-			return TIME_TEXT_TENS[tens] + " " + TIME_TEXT[remainder];
+			return TIME_TEXT_TENS[tens] + "-" + TIME_TEXT[remainder];
 		}
 		return TIME_TEXT_TENS[tens];
 	}

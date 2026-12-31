@@ -2,6 +2,10 @@
 
     <string id="AppName">Cláudia</string>
 
+	<string id="about_title">About</string>
+	<string id="about_author_label">Developer</string>
+	<string id="about_free">Cláudia is free and always will be.</string>
+
 	<!-- color names -->
 	<string id="color_name_white">White</string>
 	<string id="color_name_lt_gray">Light gray</string>

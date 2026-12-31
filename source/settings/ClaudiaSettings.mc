@@ -1,5 +1,6 @@
 using Toybox.Application.Properties;
 using Toybox.Graphics;
+using Toybox.Lang;
 
 module ClaudiaSettings {
 	const COLORS = [
@@ -32,12 +33,31 @@ module ClaudiaSettings {
 	var iconNotifsColor = datafieldsColor;
 	var iconBatteryColor = datafieldsColor;
 
+	function paletteColor(value, fallback) {
+		if (value instanceof Lang.Number && value >= 0 && value < COLORS.size()) {
+			return COLORS[value];
+		}
+		return fallback;
+	}
+
+	function readColor(key, fallback) {
+		var value;
+		try {
+			value = Properties.getValue(key);
+		} catch (error) {
+			// A key can be absent or unreadable after a version change.
+			return fallback;
+		}
+		return paletteColor(value, fallback);
+	}
+
 	function load() as Void {
-		backgroundColor = COLORS[Properties.getValue("background_color")];
-		hourColor = COLORS[Properties.getValue("hour_color")];
-		minutesColor = COLORS[Properties.getValue("minutes_color")];
-		dateColor = COLORS[Properties.getValue("date_color")];
-		datafieldsColor = COLORS[Properties.getValue("datafields_color")];
+		backgroundColor = readColor("background_color", Graphics.COLOR_BLACK);
+		hourColor = readColor("hour_color", Graphics.COLOR_WHITE);
+		minutesColor = readColor("minutes_color", Graphics.COLOR_LT_GRAY);
+		dateColor = readColor("date_color", Graphics.COLOR_YELLOW);
+		datafieldsColor = readColor("datafields_color", Graphics.COLOR_WHITE);
+
 		if (iconsColored) {
 			iconStepsColor = COLORS[10];
 			iconDistanceColor = COLORS[10];

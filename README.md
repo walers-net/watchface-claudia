@@ -3,6 +3,15 @@
 Cláudia displays the time in English words on a 12-hour clock, with the date,
 steps, distance, heart rate, calories, notifications and battery level.
 
+In Garmin Connect, open Cláudia’s settings and scroll to **About** to see
+the version, build number and developer. Cláudia is free and always will be.
+
+The weekday appears above the day and month, for example `thursday` above `31 december`.
+By default, hours are bold white and minutes are regular light gray.
+For example, 08:05 reads “eight oh five” and 08:27 reads “eight twenty-seven”.
+To regenerate the regular minute bitmaps on macOS, run `swift tools/minutes.swift`
+from the project root using Helvetica Neue.
+
 ## Features by model
 
 **Shown** means Cláudia displays the value or indicator. **Watch** means the
@@ -41,6 +50,7 @@ measure how many floors you climb or descend.
 
 ## Displays and colors
 
+The layout reserves a 2 px margin along all four screen edges.
 All four models support 16-bit color (65,536 possible colors).
 
 | Models | Display | Resolution |
@@ -52,6 +62,10 @@ In Garmin Connect, choose a color separately for the background, hours,
 minutes, date and data field text. All data fields share one text color.
 The default background is black, with white hours, light gray minutes,
 a yellow date and white data field text.
+
+When Cláudia starts or reloads settings, each missing, unreadable or invalid
+color uses its own default. Other saved choices stay intact. Cláudia ignores
+settings from other versions that it does not recognize.
 
 Each setting offers the same 14 colors. The palette includes white, light gray,
 dark gray, black, dark red, red, orange, yellow, green, dark green, blue,

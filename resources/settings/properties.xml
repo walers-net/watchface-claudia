@@ -9,4 +9,7 @@
 
 	<!--  default datafields color -->
 	<property id="datafields_color" type="number">0</property>
+
+	<property id="app_version" type="string">v26.1231 (6496)</property>
+	<property id="about_author" type="string">Pascal Walers</property>
 </properties>

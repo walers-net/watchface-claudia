@@ -30,32 +30,32 @@ class ClaudiaFields {
 		dc.drawText(layout.rightX, layout.thirdY, fieldFont, batteryLevel.format("%d") + "%", Graphics.TEXT_JUSTIFY_RIGHT | Graphics.TEXT_JUSTIFY_VCENTER);
 
 		dc.setColor(ClaudiaSettings.iconStepsColor, Graphics.COLOR_TRANSPARENT);
-		dc.drawText(layout.screenGap + 1, layout.firstY - 1, iconFont, "S", Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER);
+		dc.drawText(layout.screenGap, layout.firstY - 1, iconFont, "S", Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER);
 
 		if ((activityInfo has :stepGoal) && activityInfo.steps >= activityInfo.stepGoal) {
 			dc.setColor(Graphics.COLOR_GREEN, Graphics.COLOR_TRANSPARENT);
-			dc.drawText(layout.screenGap + 3, layout.firstY - 2, iconFont, "V", Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER);
+			dc.drawText(layout.screenGap + 2, layout.firstY - 2, iconFont, "V", Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER);
 		}
 
 		dc.setColor(ClaudiaSettings.iconDistanceColor, Graphics.COLOR_TRANSPARENT);
-		dc.drawText(layout.screenWidth - layout.screenGap - 2, layout.firstY - 1, iconFont, "d", Graphics.TEXT_JUSTIFY_RIGHT | Graphics.TEXT_JUSTIFY_VCENTER);
+		dc.drawText(layout.screenWidth - layout.screenGap, layout.firstY - 1, iconFont, "d", Graphics.TEXT_JUSTIFY_RIGHT | Graphics.TEXT_JUSTIFY_VCENTER);
 
 		if (heartRate != null) {
 			var heartIcon = lowPower ? "H" : heartFrames[second % 2];
 
 			dc.setColor(ClaudiaSettings.iconHrmColor, Graphics.COLOR_TRANSPARENT);
-			dc.drawText(layout.screenGap + 1, layout.secondY, iconFont, heartIcon, Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER);
+			dc.drawText(layout.screenGap, layout.secondY, iconFont, heartIcon, Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER);
 		}
 
 		dc.setColor(ClaudiaSettings.iconCaloriesColor, Graphics.COLOR_TRANSPARENT);
-		dc.drawText(layout.screenWidth - layout.screenGap - 2, layout.secondY, iconFont, "C", Graphics.TEXT_JUSTIFY_RIGHT | Graphics.TEXT_JUSTIFY_VCENTER);
+		dc.drawText(layout.screenWidth - layout.screenGap, layout.secondY, iconFont, "C", Graphics.TEXT_JUSTIFY_RIGHT | Graphics.TEXT_JUSTIFY_VCENTER);
 
 		var notificationIcon = notificationCount == 0 ? "M" : "m";
 
 		dc.setColor(ClaudiaSettings.iconNotifsColor, Graphics.COLOR_TRANSPARENT);
-		dc.drawText(layout.screenGap + 1, layout.thirdY, iconFont, notificationIcon, Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER);
+		dc.drawText(layout.screenGap, layout.thirdY, iconFont, notificationIcon, Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER);
 
 		dc.setColor(ClaudiaSettings.iconBatteryColor, Graphics.COLOR_TRANSPARENT);
-		dc.drawText(layout.screenWidth - layout.screenGap - 2, layout.thirdY, iconFont, "B", Graphics.TEXT_JUSTIFY_RIGHT | Graphics.TEXT_JUSTIFY_VCENTER);
+		dc.drawText(layout.screenWidth - layout.screenGap, layout.thirdY, iconFont, "B", Graphics.TEXT_JUSTIFY_RIGHT | Graphics.TEXT_JUSTIFY_VCENTER);
 	}
 }

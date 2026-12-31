@@ -106,5 +106,12 @@
 		</settingConfig>
 	</setting>
 
-
+	<group id="about" title="@Strings.about_title" description="@Strings.about_free">
+		<setting propertyKey="@Properties.app_version" title="@Strings.AppName">
+			<settingConfig type="alphaNumeric" readonly="true"/>
+		</setting>
+		<setting propertyKey="@Properties.about_author" title="@Strings.about_author_label">
+			<settingConfig type="alphaNumeric" readonly="true"/>
+		</setting>
+	</group>
 </settings>
