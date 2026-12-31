@@ -1,30 +1,9 @@
-A simple text watch made with love
-Venu Sq & Venu Sq2 series
-
-_^.^_ Any donation appreciated to https://paypal.me/pakalorg/
-_0.0_ Be sure that you have to latest firmware on your device!
-
-== Features ==
-- Customisable colors
-- Time as text (12 hours only)
-- Date
-- Steps (Check marked when goal is reached), Distance
-- HRM (Animated icon), Calories
-- Messages count (Dynamic icon), Battery level
-
-
-== TODO
-+ Code clean up and optimisation
-+ Bigger fonts & icons on datafields
-+ Datafields Fonts & icon for Sq2
-+ Bugs squashing
-+ Body battery
-+ Stress level
-+ Icons monochrome and color mode
-+ Icons border + border color
-
-
 What’s New
+
+== v26.1231 (6490) — 31 December 2026
+- Resumed development of Cláudia after nearly four years away.
+- Reorganised the code and added tests for time in words, distance units and both Venu Sq screen sizes.
+
 
 == 0.4.6529
 - Rebuild with latest SDK

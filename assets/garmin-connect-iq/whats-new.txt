@@ -1,0 +1,7 @@
+*** Cláudia is free and always will be. Donations are welcome and always appreciated. (https://paypal.me/pakalorg/)
+
+Cláudia v26.1231 (6490) — 31 December 2026
+
+After nearly four years away, I’m working on Cláudia again. Thank you to everyone who kept it on their wrist!
+
+For this first update back, I’ve tidied up the code and added tests for how Cláudia spells out the time, displays distances and fits both Venu Sq screen sizes. The familiar layout and your colour settings stay the same.

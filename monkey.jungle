@@ -1,1 +1,8 @@
 project.manifest = manifest.xml
+base.sourcePath = source
+base.resourcePath = resources
+
+venusq.resourcePath = $(base.resourcePath);overrides/fonts/venusq
+venusqm.resourcePath = $(base.resourcePath);overrides/fonts/venusqm
+venusq2.resourcePath = $(base.resourcePath);overrides/fonts/rectangle-320x360
+venusq2m.resourcePath = $(base.resourcePath);overrides/fonts/rectangle-320x360
