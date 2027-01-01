@@ -1,5 +1,33 @@
 # Cláudia changelog
 
+## v27.0101 (6576) — Venu X1 and Always On
+
+**Checkpoint** · Builds 6539–6576 · Unreleased
+
+### Venu X1
+
+- Add support for the 448 × 486 display and a 65 × 65 launcher icon.
+- Show floors climbed today and altitude in whole meters on a dedicated row, marked by light gray stairs and golden peaks.
+- Use native Roboto fonts in active mode. Hours and minutes use 88 px and 64 px lettering. The vertically centered weekday and date use 40 px and 56 px lettering with 16 px of overlap.
+
+### Always On and active updates
+
+- Show only the written time in Always On mode on all five watches. Center it vertically in two shades of gray and alternate lit pixel rows each minute.
+- Pause sensor reads in Always On mode and refresh all fields on wake.
+- While active, check heart rate, steps and X1 floors every second. Check calories, distance and X1 altitude every two seconds. Refresh the remaining fields each minute.
+- Redraw only changed rows between minute updates. Update the pulsing heart independently when the reading stays the same.
+
+### Typography and shared resources
+
+- Use 36 px activity values on Venu X1 and both Sq 2 models. Leave 8 px between icons and values on Sq 2.
+- Match the Sq date lettering to the standard hours and retain the centered weekday overlap.
+- Share seven bitmap fonts between Sq and Sq Music, reuse the clock renderer across display modes and centralize display settings and refresh intervals.
+
+### Permissions and versioning
+
+- Remove the unused `UserProfile` permission. Cláudia now requests only `SensorHistory` for stress, Body Battery and Venu X1 altitude.
+- Align the manifest version (`27.0101.6576`) with the date and build number shown in About.
+
 ## v26.1231 (6538) — Development resumed
 
 **Checkpoint** · Builds 3998–4000 and 6489–6538 · Unreleased

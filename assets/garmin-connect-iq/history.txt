@@ -1,5 +1,14 @@
 What’s New
 
+== v27.0101 (6576) — 1 January 2027 — Unreleased checkpoint
+- Added Venu X1 support with native fonts, floors climbed and altitude in metres.
+- Added a vertically centred, two-tone Always On display on all five watches. It updates once a minute and pauses sensor reads until wake.
+- Updated heart rate, steps and floors every second while active, and calories, distance and altitude every two seconds. Limited redraws to changed rows between minute updates.
+- Enlarged activity values to 36 px on Venu X1 and both Venu Sq 2 models.
+- Updated Venu Sq date lettering and shared seven bitmap fonts between Venu Sq and Sq Music.
+- Removed the unused UserProfile permission and kept SensorHistory.
+- Aligned the manifest version with the date and build number.
+
 == v26.1231 (6538) — 31 December 2026 — Unreleased checkpoint
 - Resumed development after nearly four years away.
 - Followed the watch’s 12- or 24-hour format and distance units.

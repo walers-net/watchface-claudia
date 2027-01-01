@@ -3,6 +3,7 @@ base.sourcePath = source
 base.resourcePath = resources
 
 venusq.resourcePath = $(base.resourcePath);overrides/fonts/venusq
-venusqm.resourcePath = $(base.resourcePath);overrides/fonts/venusqm
+venusqm.resourcePath = $(base.resourcePath);overrides/fonts/venusq;overrides/fonts/venusqm
 venusq2.resourcePath = $(base.resourcePath);overrides/fonts/rectangle-320x360;overrides/launcher-icons/40x40
 venusq2m.resourcePath = $(base.resourcePath);overrides/fonts/rectangle-320x360;overrides/launcher-icons/40x40
+venux1.resourcePath = $(base.resourcePath);overrides/fonts/rectangle-320x360;overrides/launcher-icons/65x65;overrides/fonts/venux1

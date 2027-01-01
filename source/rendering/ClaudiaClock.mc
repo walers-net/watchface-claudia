@@ -2,55 +2,115 @@ import Toybox.Graphics;
 import Toybox.WatchUi;
 
 class ClaudiaClock {
-	const WEEK_DAY = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"];
+	const WEEKDAY_NAMES = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"];
 
 	var hourFont, compactHourFont;
-	var lastHour, lastMinute, lastMode;
+	var lastHour, lastMinute, lastMode, shownHour;
 	var hourText, minutesText, compact;
 	var lastDay, lastMonth, dateText;
-	var minuteFont = WatchUi.loadResource(Rez.Fonts.fnt_minutes);
-	var dateFont = WatchUi.loadResource(Rez.Fonts.fnt_date);
-	var boldDateFont = WatchUi.loadResource(Rez.Fonts.fnt_date_bold);
+	var minuteFont, dateFont, boldDateFont;
+	var bitmapHour, bitmapCompact, bitmapMinute;
+
+	function initialize() {
+		if (ClaudiaSettings.isX1Device() && (Graphics has :getVectorFont)) {
+			hourFont = Graphics.getVectorFont({ :face => ClaudiaSettings.BOLD_FACE, :size => ClaudiaSettings.X1_HOUR_SIZE });
+			compactHourFont = hourFont;
+			minuteFont = Graphics.getVectorFont({ :face => ClaudiaSettings.REGULAR_FACE, :size => ClaudiaSettings.X1_MINUTE_SIZE });
+			dateFont = Graphics.getVectorFont({ :face => ClaudiaSettings.REGULAR_FACE, :size => ClaudiaSettings.X1_WEEKDAY_SIZE });
+			boldDateFont = Graphics.getVectorFont({ :face => ClaudiaSettings.BOLD_FACE, :size => ClaudiaSettings.X1_DATE_SIZE });
+		}
+
+		if (minuteFont == null) {
+			minuteFont = bitmapMinuteFont();
+		}
+		if (dateFont == null || boldDateFont == null) {
+			dateFont = WatchUi.loadResource(Rez.Fonts.fnt_date);
+			boldDateFont = WatchUi.loadResource(Rez.Fonts.fnt_date_bold);
+		}
+	}
 
 	function draw(dc as Dc, layout as ClaudiaLayout, clockTime, is24Hour) as Void {
 		updateTime(clockTime.hour, clockTime.min, is24Hour);
-		drawTime(dc, layout);
+		drawTime(dc, layout, layout.hourY, false);
 		drawDate(dc, layout, clockTime);
 	}
 
 	// A settings change can alter both lines even within the same minute.
 	function updateTime(hour, minute, is24Hour) as Void {
-		if (lastMinute == minute && lastHour == hour && lastMode == is24Hour) {
+		var hourChanged = lastHour != hour || lastMode != is24Hour;
+		if (!hourChanged && lastMinute == minute) {
 			return;
 		}
+		if (hourChanged) {
+			shownHour = ClaudiaFormatting.displayHour(hour, is24Hour);
+			compact = shownHour == 17 || shownHour >= 21;
+		}
 
+		// Restore the ordinary hour after a single-line noon or midnight.
+		var special = minute == 0 ? ClaudiaFormatting.specialHourText(hour, minute) : null;
+		if (special != null) {
+			hourText = special;
+			minutesText = null;
+		} else {
+			if (hourChanged || minutesText == null) {
+				hourText = ClaudiaFormatting.shownHourText(shownHour);
+			}
+			minutesText = ClaudiaFormatting.minuteText(minute, shownHour);
+		}
 		lastHour = hour;
 		lastMinute = minute;
 		lastMode = is24Hour;
-		var shownHour = ClaudiaFormatting.displayHour(hour, is24Hour);
-		compact = shownHour == 17 || shownHour >= 21;
-		hourText = ClaudiaFormatting.specialHourText(hour, minute);
-		if (hourText == null) {
-			hourText = ClaudiaFormatting.shownHourText(shownHour);
-			minutesText = ClaudiaFormatting.minuteText(minute, shownHour);
-		} else {
-			minutesText = null;
+	}
+
+	private function drawTime(dc as Dc, layout as ClaudiaLayout, y, alwaysOn) as Void {
+		var font = alwaysOn ? bitmapHourFont() : (compact ? compactHourFont : hourFont);
+		if (font == null) {
+			font = bitmapHourFont();
+			if (compact) {
+				compactHourFont = font;
+			} else {
+				hourFont = font;
+			}
+		}
+		dc.setColor(alwaysOn ? ClaudiaSettings.AOD_HOUR : ClaudiaSettings.HOUR, Graphics.COLOR_TRANSPARENT);
+		dc.drawText(layout.clockX, y, font, hourText, Graphics.TEXT_JUSTIFY_LEFT);
+		if (minutesText != null) {
+			var minuteY = y + (layout.minutesY - layout.hourY);
+			dc.setColor(alwaysOn ? ClaudiaSettings.AOD_MINUTES : ClaudiaSettings.MINUTES, Graphics.COLOR_TRANSPARENT);
+			dc.drawText(layout.clockX, minuteY, alwaysOn ? bitmapMinuteFont() : minuteFont, minutesText, Graphics.TEXT_JUSTIFY_LEFT);
 		}
 	}
 
-	private function drawTime(dc as Dc, layout as ClaudiaLayout) as Void {
-		// Most users only need the regular hour font.
-		if (compact && compactHourFont == null) {
-			compactHourFont = WatchUi.loadResource(Rez.Fonts.fnt_hours_compact);
-		} else if (!compact && hourFont == null) {
-			hourFont = WatchUi.loadResource(Rez.Fonts.fnt_hours);
+	private function bitmapMinuteFont() {
+		if (bitmapMinute == null) {
+			bitmapMinute = WatchUi.loadResource(Rez.Fonts.fnt_minutes);
 		}
+		return bitmapMinute;
+	}
 
-		dc.setColor(ClaudiaSettings.HOUR, Graphics.COLOR_TRANSPARENT);
-		dc.drawText(layout.CLOCK_X, layout.hourY, compact ? compactHourFont : hourFont, hourText, Graphics.TEXT_JUSTIFY_LEFT);
-		if (minutesText != null) {
-			dc.setColor(ClaudiaSettings.MINUTES, Graphics.COLOR_TRANSPARENT);
-			dc.drawText(layout.CLOCK_X, layout.minutesY, minuteFont, minutesText, Graphics.TEXT_JUSTIFY_LEFT);
+	private function bitmapHourFont() {
+		if (compact && bitmapCompact == null) {
+			bitmapCompact = WatchUi.loadResource(Rez.Fonts.fnt_hours_compact);
+		} else if (!compact && bitmapHour == null) {
+			bitmapHour = WatchUi.loadResource(Rez.Fonts.fnt_hours);
+		}
+		return compact ? bitmapCompact : bitmapHour;
+	}
+
+	function drawAlwaysOn(dc as Dc, layout as ClaudiaLayout, phase) as Void {
+		// Bitmap ink bounds keep centering and pixel usage predictable on every model.
+		var height = dc.getHeight();
+		var width = dc.getWidth();
+		var y = layout.alwaysOnY(height, compact, minutesText != null);
+		dc.setColor(ClaudiaSettings.BACKGROUND, ClaudiaSettings.BACKGROUND);
+		dc.clear();
+		drawTime(dc, layout, y, true);
+
+		// Alternate absolute scanlines so consecutive minutes share no lit pixels.
+		dc.setColor(ClaudiaSettings.BACKGROUND, ClaudiaSettings.BACKGROUND);
+		var end = height - y;
+		for (var row = y + ((y + phase) % 2); row < end; row += 2) {
+			dc.fillRectangle(0, row, width, 1);
 		}
 	}
 
@@ -60,7 +120,7 @@ class ClaudiaClock {
 			lastMonth = dateTime.month;
 			dateText = ClaudiaFormatting.dateText(lastDay, lastMonth);
 		}
-		var dayName = WEEK_DAY[dateTime.day_of_week - 1];
+		var dayName = WEEKDAY_NAMES[dateTime.day_of_week - 1];
 
 		dc.setColor(ClaudiaSettings.DATE, Graphics.COLOR_TRANSPARENT);
 		dc.drawText(layout.rightEdge, layout.monthY, boldDateFont, dateText, Graphics.TEXT_JUSTIFY_RIGHT | Graphics.TEXT_JUSTIFY_VCENTER);

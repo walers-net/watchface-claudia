@@ -32,10 +32,14 @@ module ClaudiaFormatting {
 
 	const TIME_TEXT_TENS = { 20 => "twenty", 30 => "thirty", 40 => "forty", 50 => "fifty" };
 
-	const MONTH_NAME = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
+	const MONTH_NAMES = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
+
+	function labelChanged(previous, current) {
+		return previous == null ? current != null : !previous.equals(current);
+	}
 
 	function dateText(day, month) {
-		return day.format("%d") + " " + MONTH_NAME[month - 1];
+		return day.format("%d") + " " + MONTH_NAMES[month - 1];
 	}
 
 	function specialHourText(hour, minute) {

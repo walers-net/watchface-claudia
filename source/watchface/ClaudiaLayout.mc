@@ -1,12 +1,7 @@
 import Toybox.Math;
 
 class ClaudiaLayout {
-	const SCREEN_GAP = 2;
-	// Both battery fonts have one blank pixel above the visible glyphs.
-	const BATTERY_TEXT_Y = SCREEN_GAP - 1;
-	// Some clock glyphs extend one pixel left of the text origin.
-	const CLOCK_X = SCREEN_GAP + 1;
-
+	var screenGap, batteryTextY, clockX;
 	var rightEdge;
 	var batteryTextInset, batteryWidth, batteryHeight, batteryBodyWidth;
 	var terminalWidth, terminalInset;
@@ -15,44 +10,75 @@ class ClaudiaLayout {
 	var hourY, minutesY;
 	var dayY, monthY;
 	var leftX, rightX;
-	var fieldIconSize, bpmY, goalY;
-	var firstY, secondY, wellnessY;
+	var fieldHeight, fieldIconSize, bpmY, goalY;
+	var firstY, elevationY, heartY, wellnessY;
 
 	function initialize(width, height, dateHeight, boldDateHeight) {
-		var small = width == 240;
-		fieldIconSize = small ? 18 : 36;
-		var iconGap = small ? 28 : 42;
-		var fieldHeight = small ? 23 : 42;
+		var isSmall = width == 240;
+		var isX1 = ClaudiaSettings.isX1(width, height);
+		// Inset the corner elements on the rounded X1 display.
+		screenGap = isX1 ? 24 : 2;
+		batteryTextY = screenGap - 1;
+		clockX = screenGap + 1;
+
+		fieldIconSize = isSmall ? 18 : 36;
+		var iconGap = isSmall ? 10 : (isX1 ? 6 : 8);
+		fieldHeight = isSmall ? 23 : (isX1 ? 40 : 42);
 		var centerY = Math.round(height / 2);
 
-		rightEdge = width - SCREEN_GAP;
+		rightEdge = width - screenGap;
 		// Match the visible percentage glyphs, excluding font padding.
 		// Pre-rounded bounds of watch-battery.svg at the two supported heights.
-		batteryHeight = small ? 10 : 13;
-		batteryWidth = small ? 16 : 21;
-		batteryBodyWidth = small ? 14 : 18;
-		terminalWidth = small ? 1 : 2;
-		terminalInset = small ? 3 : 4;
+		batteryHeight = isSmall ? 10 : 13;
+		batteryWidth = isSmall ? 16 : 21;
+		batteryBodyWidth = isSmall ? 14 : 18;
+		terminalWidth = isSmall ? 1 : 2;
+		terminalInset = isSmall ? 3 : 4;
 		// The large percent glyph already includes one trailing pixel.
-		batteryTextInset = small ? 4 : 3;
+		batteryTextInset = isSmall ? 4 : 3;
 
 		// Reserve the battery row and keep both clock lines fixed.
-		hourY = small ? 11 : 13;
-		minutesY = hourY + (small ? 39 : 54);
+		hourY = screenGap + (isSmall ? 9 : 11);
+		// X1 hour ink ends near 86 px and minute ink starts near 9 px.
+		minutesY = hourY + (isSmall ? 39 : (isX1 ? 69 : 54));
 
 		// Center the visible date bounds with up to 5 px of overlap.
-		var weekdayTop = centerY - (small ? 24 : 35);
-		var monthTop = centerY - (small ? 8 : 11);
+		var weekdayTop = centerY - (isSmall ? 24 : 35);
+		var monthTop = centerY - (isSmall ? 8 : 11);
 		dayY = weekdayTop + Math.round(dateHeight / 2);
 		monthY = monthTop + Math.round(boldDateHeight / 2);
 
-		leftX = SCREEN_GAP + iconGap;
-		rightX = rightEdge - iconGap;
-		wellnessY = height - SCREEN_GAP - fieldIconSize / 2;
-		secondY = wellnessY - fieldHeight;
-		firstY = secondY - fieldHeight;
-		goalY = firstY + (small ? 1 : 0);
-		bpmY = secondY - (small ? 13 : 18);
+		// Center the overlapping native X1 date lines as a pair.
+		if (isX1 && dateHeight == ClaudiaSettings.X1_WEEKDAY_SIZE && boldDateHeight == ClaudiaSettings.X1_DATE_SIZE) {
+			dayY = centerY - (boldDateHeight - ClaudiaSettings.X1_DATE_OVERLAP) / 2;
+			monthY = centerY + (dateHeight - ClaudiaSettings.X1_DATE_OVERLAP) / 2;
+		}
+
+		leftX = screenGap + fieldIconSize + iconGap;
+		rightX = rightEdge - fieldIconSize - iconGap;
+		var bottomGap = isX1 ? 16 : screenGap;
+		wellnessY = height - bottomGap - fieldIconSize / 2;
+		heartY = wellnessY - fieldHeight;
+		elevationY = isX1 ? heartY - fieldHeight : null;
+		firstY = heartY - (isX1 ? 2 : 1) * fieldHeight;
+		goalY = firstY + (isSmall ? 1 : 0);
+		bpmY = heartY - (isSmall ? 13 : 18);
+	}
+
+	// Start each row at the same offset as the raised bpm label.
+	function rowTop(y) {
+		return y - (heartY - bpmY);
+	}
+
+	function alwaysOnY(height, compact, hasMinutes) {
+		var isSmall = height == 240;
+		var isX1 = height == ClaudiaSettings.X1_HEIGHT;
+		var top = compact ? (isSmall ? 11 : (isX1 ? 8 : 14)) : (isSmall ? 3 : (isX1 ? 6 : 5));
+		var bottom = compact ? (isSmall ? 44 : (isX1 ? 77 : 58)) : (isSmall ? 50 : (isX1 ? 80 : 67));
+		if (hasMinutes) {
+			bottom = minutesY - hourY + (isSmall ? 38 : (isX1 ? 69 : 50));
+		}
+		return (height - top - bottom) / 2;
 	}
 
 	function bpmX(digitWidth, heartRate) {
@@ -60,7 +86,7 @@ class ClaudiaLayout {
 		var lastDigit = heartRate % 10;
 		var correction;
 		if (fieldIconSize == 36) {
-			correction = lastDigit == 1 ? -3 : (lastDigit == 4 ? 0 : -1);
+			correction = lastDigit == 1 ? -3 : (lastDigit == 4 ? 1 : 0);
 		} else {
 			correction = lastDigit == 1 ? -3 : (lastDigit == 7 ? 1 : 0);
 		}

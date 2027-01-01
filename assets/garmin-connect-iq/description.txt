@@ -1,14 +1,15 @@
-Eight oh five. Twenty-three fifty-nine. Cláudia spells out the time in English and follows your watch’s 12- or 24-hour setting. At midnight and noon, a single word fills the hour line.
+Eight oh five. Twenty-three fifty-nine. Cláudia spells out the time in English using your watch’s 12- or 24-hour setting. At midnight and noon, a single word tells the time.
 
-The weekday sits above the day and month. Your watch battery percentage appears at the top right. Below the date, three rows show your daily activity and wellness.
+The weekday and date sit below the time. Your watch’s battery percentage appears at the top right.
 
-• Steps and distance. A green tick marks your daily step goal. Distance follows your watch’s metric or imperial setting.
-• Heart rate and calories. While the watch is awake, a pulsing heart means the reading is live. A still heart indicates a historical reading. If neither is available, the heart and its value disappear.
+• Steps and distance. A green tick appears when you reach your daily step goal. Distance follows your watch’s metric or imperial setting.
+• Floors and altitude on Venu X1 only. Grey stairs show floors climbed today. Golden peaks mark altitude in metres, even when distance is set to miles.
+• Heart rate and calories. A pulsing heart means the reading is live. A steady heart indicates a past reading. If neither is available, the heart and its value disappear.
 • Stress and Body Battery. Each shows the latest valid score from the past 15 minutes. A dash means no recent score is available. Zero is a measured value.
 
-Cláudia uses fixed colours. Open About in Garmin Connect to see the version and developer.
+With Always On enabled, only the time remains visible, centred vertically in two shades of grey. All fields refresh when you wake the watch.
 
-Compatible with Venu Sq, Venu Sq Music, Venu Sq 2 and Venu Sq 2 Music.
+Compatible with Venu Sq, Venu Sq Music, Venu Sq 2, Venu Sq 2 Music and Venu X1. Cláudia uses fixed colours. Open About in Garmin Connect to see the version and developer.
 
 Cláudia is free and always will be. Donations are optional and always appreciated.
 https://paypal.me/pakalorg/
